@@ -12,6 +12,8 @@
  *  · apiRegister({coord,name,...})   : 공석 접수 (LockService + 공석 재확인)
  *  · apiUpdateStatus({coord,status}) : 입금대기 → 접수완료 등 상태 변경
  *  · apiCancelRegistration({coord})  : 접수 취소 → 공석 복귀
+ *  · verifyAdminPin(pin)             : 관리자 PIN 확인 (스크립트 속성 ADMIN_PIN · 기본값 1234)
+ *  · setAdminPin(pin)                : 관리자 PIN 변경 (편집기에서 실행)
  *  · setupAll()                      : 시트·서식·결정적 시드 400등 생성 (처음 1회)
  *  · resetSeed()                     : 연등대장을 시드 상태(400등 · 공석 100)로 되돌림
  *
@@ -426,6 +428,46 @@ function resetSeed() {
   } finally {
     lock.releaseLock();
   }
+}
+
+// ---------------------------------------------------------------------------
+// 관리자 PIN (스크립트 속성 ADMIN_PIN · 없으면 기본값 1234)
+// ---------------------------------------------------------------------------
+
+var ADMIN_PIN_PROP_ = 'ADMIN_PIN';
+var ADMIN_PIN_DEFAULT_ = '1234';
+var ADMIN_PIN_FAIL_MAX_ = 5;
+var ADMIN_PIN_FAIL_WINDOW_SEC_ = 600;
+
+function getAdminPin_() {
+  var stored = PropertiesService.getScriptProperties().getProperty(ADMIN_PIN_PROP_);
+  var pin = String(stored == null ? '' : stored).replace(/[^0-9]/g, '');
+  return pin || ADMIN_PIN_DEFAULT_;
+}
+
+function setAdminPin(pin) {
+  var raw = String(pin == null ? '' : pin).replace(/[^0-9]/g, '');
+  if (!/^\d{4,8}$/.test(raw)) return { ok: false, error: 'PIN은 숫자 4~8자리로 정해 주세요.' };
+  PropertiesService.getScriptProperties().setProperty(ADMIN_PIN_PROP_, raw);
+  return { ok: true, message: '관리자 PIN을 바꿨습니다.' };
+}
+
+function verifyAdminPin(pin) {
+  var raw = String(pin == null ? '' : pin).replace(/[^0-9]/g, '');
+  if (!/^\d{4,8}$/.test(raw)) return { ok: false, error: 'PIN은 숫자 4~8자리로 입력해 주세요.' };
+
+  var cache = CacheService.getScriptCache();
+  var failKey = 'adminPinFail';
+  var fails = parseInt(cache.get(failKey) || '0', 10) || 0;
+  if (fails >= ADMIN_PIN_FAIL_MAX_) {
+    return { ok: false, error: 'PIN을 여러 번 잘못 입력했습니다. 10분 뒤 다시 시도해 주세요.' };
+  }
+  if (raw === getAdminPin_()) {
+    cache.remove(failKey);
+    return { ok: true };
+  }
+  cache.put(failKey, String(fails + 1), ADMIN_PIN_FAIL_WINDOW_SEC_);
+  return { ok: false, error: 'PIN이 맞지 않습니다. 다시 입력해 주세요.' };
 }
 
 // ---------------------------------------------------------------------------

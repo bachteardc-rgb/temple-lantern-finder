@@ -604,12 +604,143 @@
     }
     .footer__link:hover { color: var(--rose); }
 
+    /* ---------------------------------------------------------------- 관리자 배너 */
+    .adminbar { background: var(--rose-deep); color: var(--card); }
+    .adminbar__inner {
+      width: min(1240px, calc(100% - 64px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding: 7px 0;
+      min-height: 38px;
+    }
+    .adminbar__msg {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 12.5px;
+      line-height: 1.4;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .adminbar__tag {
+      display: inline-flex;
+      align-items: center;
+      flex: 0 0 auto;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: var(--card);
+      color: var(--rose-deep);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+    .adminbar__text { min-width: 0; opacity: 0.94; overflow: hidden; text-overflow: ellipsis; }
+    .adminbar__short { display: none; min-width: 0; opacity: 0.94; overflow: hidden; text-overflow: ellipsis; }
+    .adminbar__exit {
+      flex: 0 0 auto;
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 252, 253, 0.55);
+      background: transparent;
+      color: var(--card);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .adminbar__exit:hover { background: var(--card); color: var(--rose-deep); }
+    .adminbar__exit:focus-visible { outline: 2px solid var(--card); outline-offset: 2px; }
+
+    /* ---------------------------------------------------------------- 관리자 탭 */
+    .admintabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+      padding: 4px;
+      background: var(--bg-alt);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .admintab {
+      flex: 1 1 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 38px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .admintab:hover { color: var(--rose); }
+    .admintab.is-on { background: var(--card); border-color: var(--rose); color: var(--rose-deep); font-weight: 700; }
+    .admintab__count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 20px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: var(--rose);
+      color: var(--card);
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .admintab.is-on .admintab__count { background: var(--rose-deep); }
+
+    /* ---------------------------------------------------------------- 입금대기 목록 */
+    .waitview__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .waitview__title { margin: 0; font-family: var(--serif); font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
+    .waitview__title span { color: var(--rose); font-variant-numeric: tabular-nums; }
+    .waitview__note { margin: 0; font-size: 12px; color: var(--muted); }
+    .waitlist { display: grid; gap: 8px; }
+    .witem {
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--rose);
+      border-radius: 12px;
+      background: var(--card);
+      padding: 12px 14px;
+    }
+    .witem__head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .witem__coord { font-weight: 700; font-size: 14px; color: var(--rose-deep); letter-spacing: 0.02em; }
+    .witem__name { font-size: 15px; font-weight: 700; color: var(--ink); }
+    .witem__head .chip { margin-left: auto; }
+    .witem__meta { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-soft); word-break: keep-all; }
+    .witem__hint { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .witem__acts { display: flex; gap: 6px; margin-top: 9px; flex-wrap: wrap; }
+    .waitview__empty { margin: 0; padding: 22px 14px; text-align: center; font-size: 13.5px; color: var(--muted); background: var(--bg); border: 1px dashed var(--line); border-radius: 12px; }
+    .pin-field input { letter-spacing: 0.3em; text-align: center; font-size: 20px; font-weight: 600; }
+
     /* ---------------------------------------------------------------- 반응형 */
     @media (max-width: 1020px) {
       .layout { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 720px) {
-      .wrap, .topbar__inner, .demobar__inner { width: calc(100% - 28px); }
+      .wrap, .topbar__inner, .demobar__inner, .adminbar__inner { width: calc(100% - 28px); }
+      .adminbar__inner { padding: 5px 0; min-height: 32px; gap: 6px; }
+      .adminbar__msg { font-size: 11.5px; gap: 6px; }
+      .adminbar__tag { padding: 1px 8px; font-size: 11px; }
+      .adminbar__text { display: none; }
+      .adminbar__short { display: inline; }
+      .adminbar__exit { height: 25px; padding: 0 9px; font-size: 11px; }
+      .admintabs { margin-bottom: 12px; }
+      .admintab { height: 36px; font-size: 12.5px; }
+      .witem { padding: 10px 12px; }
       .topbar__inner { min-height: 56px; padding: 8px 0; gap: 8px; }
       .brand__sub { display: none; }
       .brand__mark { font-size: 19px; }
@@ -655,6 +786,17 @@
       </div>
     </div>
 
+    <div id="admin-banner" class="adminbar" hidden>
+      <div class="adminbar__inner">
+        <div class="adminbar__msg">
+          <span class="adminbar__tag" id="adminbar-tag">관리자 모드</span>
+          <span class="adminbar__text">이름·연락처 원본 표시 및 입금·취소 처리 가능</span>
+          <span class="adminbar__short">원본 표시·입금 처리</span>
+        </div>
+        <button type="button" id="admin-exit" class="adminbar__exit">신도용으로 돌아가기</button>
+      </div>
+    </div>
+
     <div id="demo-bar" class="demobar" hidden>
       <div class="demobar__inner">
         <nav class="demobar__chapters" aria-label="시연 챕터">
@@ -693,34 +835,49 @@
           <div class="stat stat--vacant"><span class="stat__k">공석</span><b id="m-vacant">0</b></div>
         </div>
 
-        <form id="search-form" class="search" role="search" autocomplete="off">
-          <input id="search-input" type="search" placeholder="이름 (예: 김민준) · 좌표 (예: G6) · 신청ID" aria-label="연등 검색" />
-          <button type="submit" id="search-btn" class="btn btn--rose">찾기</button>
-          <button type="button" id="search-reset" class="btn btn--ghost">초기화</button>
-        </form>
-
-        <div id="result-box" class="resultbox" aria-live="polite">
-          <p class="resultbox__empty">칸을 누르거나 이름 · 좌표 · 신청ID로 찾아보세요.</p>
+        <div id="admin-tabs" class="admintabs" role="tablist" aria-label="관리자 보기" hidden>
+          <button type="button" id="admin-tab-map" class="admintab is-on" data-admin-tab="map" role="tab" aria-selected="true">배치도·검색</button>
+          <button type="button" id="admin-tab-wait" class="admintab" data-admin-tab="wait" role="tab" aria-selected="false">입금대기 목록 <span class="admintab__count" id="admin-wait-count">0건</span></button>
         </div>
 
-        <div class="mapcard">
-          <div class="mapcard__head">
-            <span class="mapcard__title">U자형 천장 배치도 <em>A~T × 1~22 · G1:N5 비움</em></span>
-            <div class="legend" aria-label="범례">
-              <span><i class="sw sw--done"></i>접수완료</span>
-              <span><i class="sw sw--wait"></i>입금대기</span>
-              <span><i class="sw sw--vacant"></i>공석</span>
-              <span><i class="sw sw--sel"></i>선택</span>
-            </div>
+        <div id="map-view">
+          <form id="search-form" class="search" role="search" autocomplete="off">
+            <input id="search-input" type="search" placeholder="이름 (예: 김민준) · 좌표 (예: G6) · 신청ID" aria-label="연등 검색" />
+            <button type="submit" id="search-btn" class="btn btn--rose">찾기</button>
+            <button type="button" id="search-reset" class="btn btn--ghost">초기화</button>
+          </form>
+
+          <div id="result-box" class="resultbox" aria-live="polite">
+            <p class="resultbox__empty">칸을 누르거나 이름 · 좌표 · 신청ID로 찾아보세요.</p>
           </div>
-          <div class="mapscroll">
-            <div class="mappad">
-              <div class="altar">수미단 · 불단 (앞쪽)</div>
-              <div id="grid" class="grid" role="group" aria-label="연등 배치도 400칸"></div>
-              <div class="altar">법당 출입문 (뒤쪽)</div>
+
+          <div class="mapcard">
+            <div class="mapcard__head">
+              <span class="mapcard__title">U자형 천장 배치도 <em>A~T × 1~22 · G1:N5 비움</em></span>
+              <div class="legend" aria-label="범례">
+                <span><i class="sw sw--done"></i>접수완료</span>
+                <span><i class="sw sw--wait"></i>입금대기</span>
+                <span><i class="sw sw--vacant"></i>공석</span>
+                <span><i class="sw sw--sel"></i>선택</span>
+              </div>
             </div>
+            <div class="mapscroll">
+              <div class="mappad">
+                <div class="altar">수미단 · 불단 (앞쪽)</div>
+                <div id="grid" class="grid" role="group" aria-label="연등 배치도 400칸"></div>
+                <div class="altar">법당 출입문 (뒤쪽)</div>
+              </div>
+            </div>
+            <p class="scrollhint">배치도는 좌우로 밀어서 볼 수 있습니다.</p>
           </div>
-          <p class="scrollhint">배치도는 좌우로 밀어서 볼 수 있습니다.</p>
+        </div>
+
+        <div id="admin-wait-view" hidden>
+          <div class="waitview__head">
+            <h2 class="waitview__title">입금대기 목록 <span id="admin-wait-title-count">0건</span></h2>
+            <p class="waitview__note">입금을 확인하면 접수완료로 바꾸고, 접수 취소는 공석으로 되돌립니다.</p>
+          </div>
+          <div id="admin-wait-list" class="waitlist"></div>
         </div>
       </section>
 
@@ -835,6 +992,30 @@
     </div>
   </div>
 
+  <!-- 관리자 PIN 입력 모달 -->
+  <div class="overlay" id="pin-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pin-title">
+      <div class="modal__head">
+        <div>
+          <h2 class="modal__title" id="pin-title">관리자 PIN</h2>
+          <p class="modal__sub">관리자 모드로 들어가려면 PIN을 입력하세요.</p>
+        </div>
+        <button type="button" class="modal__close" id="pin-close">닫기</button>
+      </div>
+      <form id="pin-form" novalidate>
+        <p class="formerr" id="pin-error" hidden></p>
+        <label class="field pin-field"><span>비밀번호 (숫자)</span>
+          <input id="pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="숫자 4~8자리" aria-label="관리자 PIN" />
+        </label>
+        <p class="form-note">관리자용에서는 이름·연락처 원본이 보이고 입금 확인·접수 취소를 처리할 수 있습니다.</p>
+        <div class="modal__foot">
+          <button type="button" class="btn btn--ghost" id="pin-cancel">취소</button>
+          <button type="submit" class="btn btn--rose" id="pin-submit">확인</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <div id="vcursor" aria-hidden="true">
@@ -860,6 +1041,9 @@
         map: {},
         stats: { total: 0, done: 0, wait: 0, vacant: 0 },
         mode: 'public',
+        adminUnlocked: false,
+        adminView: 'map',
+        pinBusy: false,
         demo: false,
         demoBaseline: null,
         source: 'server',
@@ -909,12 +1093,12 @@
           ]
         },
         {
-          title: '신도용 · 관리자용 보기 전환',
-          desc: '관리자용으로 바꾸면 가려졌던 이름과 연락처, 신청ID가 그대로 보여 현장에서 바로 확인할 수 있습니다.',
+          title: '신도용 · 관리자용 전환과 PIN 잠금',
+          desc: '관리자용을 누르면 PIN을 확인한 뒤 관리자 모드로 들어갑니다. 헤더 아래 관리자 배너가 뜨고, 입금대기만 모아 보는 관리자 탭이 열립니다.',
           points: [
             '신도용: 김*준 · 010-****-0110처럼 가림',
-            '관리자용: 김민준 · 저장된 연락처 그대로',
-            '관리자용에서는 입금 확인과 접수 취소도 처리'
+            '관리자용: 이름·연락처 원본과 입금대기 목록',
+            '입금 확인 · 접수 취소 · 위치 보기, 신도용으로 돌아가면 다시 잠금'
           ]
         }
       ];
@@ -1222,6 +1406,7 @@
         renderResultCards(S.highlighted.map(function (c) { return S.map[c]; }).filter(Boolean));
         renderSheetView();
         renderRecentLog();
+        renderAdminWaitList();
       }
 
       // ------------------------------------------------------------ 렌더링
@@ -1230,6 +1415,8 @@
         $('#m-done').textContent = S.stats.done;
         $('#m-wait').textContent = S.stats.wait;
         $('#m-vacant').textContent = S.stats.vacant;
+        var wc = $('#admin-wait-count');
+        if (wc) wc.textContent = S.stats.wait + '건';
       }
 
       function renderGrid() {
@@ -1363,6 +1550,7 @@
         renderResultCards(S.highlighted.map(function (c) { return S.map[c]; }).filter(Boolean));
         renderSheetView();
         renderRecentLog();
+        renderAdminWaitList();
       }
 
       function setSheetStatus(text) {
@@ -1379,10 +1567,173 @@
       }
       function setMode(mode) {
         S.mode = mode === 'admin' ? 'admin' : 'public';
+        if (S.mode !== 'admin') S.adminView = 'map';
         updateModeButtons();
+        updateAdminChrome();
         renderResultCards(S.highlighted.map(function (c) { return S.map[c]; }).filter(Boolean));
         renderSheetView();
         renderRecentLog();
+        renderAdminWaitList();
+      }
+
+      // ------------------------------------------------------------ 관리자 모드 · PIN
+      var PIN_LOCAL_DEFAULT = '1234';
+      function updateAdminChrome() {
+        var isAdmin = S.mode === 'admin';
+        var banner = $('#admin-banner');
+        if (banner) banner.hidden = !isAdmin;
+        var tabs = $('#admin-tabs');
+        if (tabs) tabs.hidden = !isAdmin;
+        var tag = $('#adminbar-tag');
+        if (tag) tag.textContent = S.demo ? '관리자 모드 · 시연 중' : '관리자 모드';
+        applyAdminView();
+      }
+      function applyAdminView() {
+        var wait = S.mode === 'admin' && S.adminView === 'wait';
+        var mapView = $('#map-view');
+        var waitView = $('#admin-wait-view');
+        if (mapView) mapView.hidden = wait;
+        if (waitView) waitView.hidden = !wait;
+        $$('.admintab').forEach(function (btn) {
+          var on = btn.getAttribute('data-admin-tab') === S.adminView;
+          btn.classList.toggle('is-on', on);
+          btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+      }
+      function setAdminView(view) {
+        S.adminView = view === 'wait' ? 'wait' : 'map';
+        applyAdminView();
+        if (S.adminView === 'wait') renderAdminWaitList();
+      }
+      function adminWaitItems() {
+        return S.items.filter(function (it) { return it.status === '입금대기'; });
+      }
+      function adminWaitItemHTML(it) {
+        var html = '<article class="witem" data-coord="' + esc(it.coord) + '">';
+        html += '<div class="witem__head"><span class="witem__coord">' + esc(it.coord) + '</span><span class="witem__name">' + esc(it.name || '·') + '</span><span class="chip chip--wait">입금대기</span></div>';
+        var meta = (it.phone || '·') + ' · ' + (it.type || '·') + ' · ' + (it.appId || '·');
+        if (it.date) meta += ' · 접수 ' + it.date;
+        html += '<p class="witem__meta">' + esc(meta) + '</p>';
+        html += '<p class="witem__hint">' + esc(it.hint || it.zone || '') + '</p>';
+        var acts = '';
+        if (!S.demo) {
+          acts += '<button type="button" class="btn btn--mini btn--rose" data-act="pay" data-coord="' + esc(it.coord) + '">입금 확인</button>';
+          acts += '<button type="button" class="btn btn--mini" data-act="cancel" data-coord="' + esc(it.coord) + '">접수 취소</button>';
+        }
+        acts += '<button type="button" class="btn btn--mini btn--ghost" data-act="locate" data-coord="' + esc(it.coord) + '">위치 보기</button>';
+        html += '<div class="witem__acts">' + acts + '</div>';
+        html += '</article>';
+        return html;
+      }
+      function renderAdminWaitList() {
+        var list = $('#admin-wait-list');
+        if (!list) return;
+        var items = adminWaitItems();
+        var countText = items.length + '건';
+        var tabCount = $('#admin-wait-count');
+        if (tabCount) tabCount.textContent = countText;
+        var titleCount = $('#admin-wait-title-count');
+        if (titleCount) titleCount.textContent = countText;
+        if (!items.length) {
+          list.innerHTML = '<p class="waitview__empty">지금은 입금대기 중인 연등이 없습니다.</p>';
+          return;
+        }
+        list.innerHTML = items.map(adminWaitItemHTML).join('');
+      }
+      function locateFromWait(coord) {
+        var it = S.map[coord];
+        if (!it) return;
+        S.highlighted = [coord];
+        S.zonePulseActive = false;
+        S.targetVacant = '';
+        S.flashedCoord = '';
+        setAdminView('map');
+        renderGrid();
+        renderResultCards([it]);
+        renderSheetView();
+        setSheetStatus(coord + ' 선택');
+        var cell = document.querySelector('#grid [data-coord="' + coord + '"]');
+        if (cell) {
+          try { cell.scrollIntoView({ block: 'center', inline: 'center' }); }
+          catch (e) { try { cell.scrollIntoView(); } catch (e2) {} }
+        }
+      }
+      function openPinModal() {
+        S.pinBusy = false;
+        $('#pin-error').hidden = true;
+        $('#pin-error').textContent = '';
+        $('#pin-input').value = '';
+        $('#pin-submit').disabled = false;
+        $('#pin-overlay').hidden = false;
+        setTimeout(function () {
+          var f = $('#pin-input');
+          if (f) { try { f.focus(); } catch (e) {} }
+        }, 40);
+      }
+      function closePinModal() {
+        $('#pin-overlay').hidden = true;
+        $('#pin-input').value = '';
+        S.pinBusy = false;
+      }
+      function showPinError(msg) {
+        var el = $('#pin-error');
+        el.textContent = msg;
+        el.hidden = false;
+      }
+      function verifyPin(pin) {
+        if (S.source === 'server' && hasGAS()) {
+          return serverCall('verifyAdminPin', pin).then(function (res) {
+            if (res && res.ok) return { ok: true };
+            return { ok: false, error: (res && res.error) || 'PIN이 맞지 않습니다.' };
+          });
+        }
+        return Promise.resolve(pin === PIN_LOCAL_DEFAULT ? { ok: true } : { ok: false, error: 'PIN이 맞지 않습니다.' });
+      }
+      function submitPin(ev) {
+        if (ev) ev.preventDefault();
+        if (S.pinBusy) return;
+        var pin = String($('#pin-input').value || '').replace(/[^0-9]/g, '');
+        $('#pin-input').value = pin;
+        if (!/^\d{4,8}$/.test(pin)) {
+          showPinError('PIN은 숫자 4~8자리로 입력해 주세요.');
+          try { $('#pin-input').focus(); } catch (e) {}
+          return;
+        }
+        S.pinBusy = true;
+        $('#pin-submit').disabled = true;
+        verifyPin(pin).then(function (res) {
+          if (!res || !res.ok) {
+            S.pinBusy = false;
+            $('#pin-submit').disabled = false;
+            showPinError((res && res.error) || 'PIN이 맞지 않습니다. 다시 입력해 주세요.');
+            $('#pin-input').value = '';
+            try { $('#pin-input').focus(); } catch (e2) {}
+            return;
+          }
+          closePinModal();
+          S.adminUnlocked = true;
+          S.adminView = 'map';
+          setMode('admin');
+          toast('관리자 모드로 들어왔습니다.');
+        }).catch(function () {
+          S.pinBusy = false;
+          $('#pin-submit').disabled = false;
+          showPinError('서버와 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
+        });
+      }
+      function lockAdmin() {
+        S.adminUnlocked = false;
+      }
+      function requestAdminMode() {
+        if (S.demo) { setMode('admin'); return; }
+        if (S.mode === 'admin') return;
+        if (S.adminUnlocked) { setMode('admin'); return; }
+        openPinModal();
+      }
+      function exitAdminMode() {
+        lockAdmin();
+        S.adminView = 'map';
+        setMode('public');
       }
 
       // ------------------------------------------------------------ 토스트
@@ -1736,11 +2087,19 @@
 
           if (ch === 3) {
             moveCursorToEl($('#mode-admin')).then(function (pos) {
-              if (!alive()) return;
+              if (!alive()) return false;
               clickEffect(pos.x, pos.y);
               setMode('admin');
               $('#timeline-fill').style.width = '100%';
-              return wait(2800);
+              return wait(1700).then(function () { return alive(); });
+            }).then(function (ok) {
+              if (!ok) return false;
+              return moveCursorToEl($('#admin-tab-wait')).then(function (pos2) {
+                if (!alive() || !pos2) return false;
+                clickEffect(pos2.x, pos2.y);
+                setAdminView('wait');
+                return wait(2800).then(function () { return alive(); });
+              });
             }).then(function () { nextChapter(ch + 1); });
             return;
           }
@@ -1756,6 +2115,8 @@
         pauseDemo();
         S.demoBaseline = captureSnapshot();
         S.demo = true;
+        S.adminUnlocked = false;
+        S.adminView = 'map';
         S.chapter = 0;
         S.speed = S.speed || 1;
         document.body.classList.add('is-demo');
@@ -1778,7 +2139,10 @@
         pauseDemo();
         closeRegisterModal();
         closeDialog();
+        closePinModal();
         S.demo = false;
+        S.adminUnlocked = false;
+        S.adminView = 'map';
         var baseline = S.demoBaseline;
         S.demoBaseline = null;
         document.body.classList.remove('is-demo');
@@ -1892,12 +2256,31 @@
         });
 
         $('#mode-public').addEventListener('click', function () {
-          if (S.demo) pauseDemo();
-          setMode('public');
+          if (S.demo) { pauseDemo(); setMode('public'); return; }
+          exitAdminMode();
         });
         $('#mode-admin').addEventListener('click', function () {
+          if (S.demo) { pauseDemo(); setMode('admin'); return; }
+          requestAdminMode();
+        });
+        $('#admin-exit').addEventListener('click', function () {
           if (S.demo) pauseDemo();
-          setMode('admin');
+          exitAdminMode();
+        });
+        $('#admin-tabs').addEventListener('click', function (ev) {
+          var tabBtn = ev.target && ev.target.closest ? ev.target.closest('[data-admin-tab]') : null;
+          if (!tabBtn) return;
+          if (S.demo) pauseDemo();
+          setAdminView(tabBtn.getAttribute('data-admin-tab'));
+        });
+        $('#admin-wait-list').addEventListener('click', function (ev) {
+          var btn = ev.target && ev.target.closest ? ev.target.closest('button') : null;
+          if (!btn) return;
+          if (S.demo) pauseDemo();
+          var act = btn.getAttribute('data-act');
+          var coord = btn.getAttribute('data-coord');
+          if (act === 'locate') { locateFromWait(coord); return; }
+          if (act) openDialog(act, coord);
         });
 
         $('#demo-toggle').addEventListener('click', function () {
@@ -1952,8 +2335,22 @@
           if (ev.target === ev.currentTarget) closeDialog();
         });
 
+        // 관리자 PIN 모달
+        $('#pin-form').addEventListener('submit', submitPin);
+        $('#pin-close').addEventListener('click', closePinModal);
+        $('#pin-cancel').addEventListener('click', closePinModal);
+        $('#pin-overlay').addEventListener('click', function (ev) {
+          if (ev.target === ev.currentTarget) closePinModal();
+        });
+        $('#pin-input').addEventListener('input', function () {
+          var el = $('#pin-input');
+          var clean = String(el.value || '').replace(/[^0-9]/g, '').slice(0, 8);
+          if (el.value !== clean) el.value = clean;
+        });
+
         document.addEventListener('keydown', function (ev) {
           if (ev.key === 'Escape') {
+            if (!$('#pin-overlay').hidden) { closePinModal(); return; }
             if (!$('#dialog-overlay').hidden) { closeDialog(); return; }
             if (!$('#register-overlay').hidden) closeRegisterModal();
           }
@@ -1964,6 +2361,7 @@
       function boot() {
         bindEvents();
         updateModeButtons();
+        updateAdminChrome();
         renderAll();
         if (hasGAS()) {
           S.source = 'server';
